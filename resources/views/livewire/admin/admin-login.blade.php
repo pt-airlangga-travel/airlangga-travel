@@ -33,8 +33,8 @@
             </button>
         </form>
 
-        <div class="text-center text-xs text-slate-400 pt-2 border-t border-slate-100">
+        {{-- <div class="text-center text-xs text-slate-400 pt-2 border-t border-slate-100">
             Default Credential: <span class="font-bold text-slate-600">admin@airlanggatravel.com / password123</span>
-        </div>
+        </div> --}}
     </div>
 </div>
