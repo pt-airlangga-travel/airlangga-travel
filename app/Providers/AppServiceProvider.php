@@ -96,7 +96,7 @@ class AppServiceProvider extends ServiceProvider
     {
         // Seeder version bump: increment this string whenever the seeder adds new records.
         // AppServiceProvider will re-run the seeder once on the next request after deploy.
-        $seederVersion = 'v5-2026-10-28-clean-hd';
+        $seederVersion = 'v6-2026-12-07-restore-hero';
         $seederFlag = storage_path('framework/hero_seeder_'.$seederVersion.'.flag');
 
         try {
