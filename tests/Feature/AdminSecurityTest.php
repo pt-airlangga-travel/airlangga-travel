@@ -5,9 +5,15 @@ namespace Tests\Feature;
 use App\Livewire\Admin\AdminAccount;
 use App\Livewire\Admin\AdminLogin;
 use App\Livewire\Admin\AdminSettings;
+use App\Models\Article;
+use App\Models\Gallery;
+use App\Models\Partner;
 use App\Models\SiteSetting;
+use App\Models\Testimonial;
+use App\Models\TourPackage;
 use App\Models\User;
 use App\Services\SecurityRecoveryService;
+use Database\Seeders\HostingCatalogSyncSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
@@ -187,5 +193,21 @@ class AdminSecurityTest extends TestCase
         $this->assertSame('(031) 8945-1234', SiteSetting::get('phone'));
         $this->assertStringStartsWith('https://www.google.com/maps/', (string) SiteSetting::get('google_maps_url'));
         $this->assertSame('Custom Valid Tagline', SiteSetting::get('site_tagline'));
+    }
+
+    public function test_hosting_catalog_sync_seeder_is_idempotent_and_preserves_users(): void
+    {
+        $user = User::factory()->create(['email' => 'owner@airlanggatravel.com']);
+
+        (new HostingCatalogSyncSeeder)->run();
+        (new HostingCatalogSyncSeeder)->run();
+
+        $this->assertSame(8, TourPackage::count());
+        $this->assertSame(2, Article::count());
+        $this->assertSame(4, Testimonial::count());
+        $this->assertSame(5, Gallery::count());
+        $this->assertSame(4, Partner::count());
+        $this->assertSame(1, User::count());
+        $this->assertDatabaseHas('users', ['id' => $user->id, 'email' => 'owner@airlanggatravel.com']);
     }
 }
