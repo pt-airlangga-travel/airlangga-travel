@@ -279,6 +279,19 @@
                         }
                     }
 
+                    $safeHttpUrl = static function (?string $url, string $fallback): string {
+                        $trimmed = trim((string) $url);
+                        if ($trimmed !== '' && preg_match('#^https?://#i', $trimmed)) {
+                            return $trimmed;
+                        }
+
+                        return $fallback;
+                    };
+
+                    $googleMapsUrl = $safeHttpUrl($googleMapsUrl, 'https://www.google.com/maps/search/?api=1&query=' . urlencode($footerAddress));
+                    $footerParentUrl = $safeHttpUrl($footerParentUrl, 'https://dpacorp.id');
+                    $instagramUrl = $safeHttpUrl($instagramUrl, 'https://www.instagram.com/airlanggatravel_/');
+
                     $cleanWaNumber = preg_replace('/[^0-9]/', '', $waNumber) ?: '6281233020117';
                     if (str_starts_with($cleanWaNumber, '0')) {
                         $cleanWaNumber = '62' . substr($cleanWaNumber, 1);
@@ -484,11 +497,11 @@
 
             </div>
 
-            <!-- Bottom Copyright & Admin Link -->
+            <!-- Bottom Copyright -->
             <div class="mt-10 pt-6 border-t border-slate-800 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-slate-500">
                 <p>&copy; {{ date('Y') }} {{ $footerCompanyName }}. @if(!empty($footerParentCompany)) Part of <a href="{{ $footerParentUrl }}" target="_blank" rel="noopener" class="text-sky-400 hover:text-amber-300 font-bold underline transition-colors">{{ $footerParentCompany }}</a>. @endif Hak Cipta Dilindungi.</p>
                 <div>
-                    <a href="{{ route('admin.dashboard') }}" class="hover:text-sky-400 transition-colors">Admin Login</a>
+                    <span class="text-slate-600">Official Partner Universitas Airlangga</span>
                 </div>
             </div>
         </div>

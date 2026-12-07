@@ -76,6 +76,29 @@ class AdminSettings extends Component
 
     public function saveSettings(): void
     {
+        $this->validate([
+            'siteName' => ['nullable', 'string', 'max:255'],
+            'siteTagline' => ['nullable', 'string', 'max:255'],
+            'whatsappNumber' => ['required', 'string', 'max:30'],
+            'footerWhatsappDisplay' => ['nullable', 'string', 'max:40'],
+            'whatsappMessage' => ['nullable', 'string', 'max:500'],
+            'phone' => ['nullable', 'string', 'max:40'],
+            'email' => ['nullable', 'email', 'max:255'],
+            'address' => ['nullable', 'string', 'max:500'],
+            'googleMapsUrl' => ['nullable', 'url:http,https', 'max:1000'],
+            'footerCompanyName' => ['nullable', 'string', 'max:255'],
+            'footerParentCompany' => ['nullable', 'string', 'max:255'],
+            'footerParentUrl' => ['nullable', 'url:http,https', 'max:1000'],
+            'footerDescription' => ['nullable', 'string', 'max:1000'],
+            'instagramUsername' => ['nullable', 'string', 'max:100'],
+            'instagramUrl' => ['nullable', 'url:http,https', 'max:1000'],
+            'footerLegality1' => ['nullable', 'string', 'max:255'],
+            'footerLegality2' => ['nullable', 'string', 'max:255'],
+            'aboutCompany' => ['nullable', 'string', 'max:5000'],
+            'vision' => ['nullable', 'string', 'max:2000'],
+            'mission' => ['nullable', 'string', 'max:3000'],
+        ]);
+
         $cleanWa = preg_replace('/[^0-9]/', '', $this->whatsappNumber) ?: '6281233020117';
         if (str_starts_with($cleanWa, '0')) {
             $cleanWa = '62'.substr($cleanWa, 1);

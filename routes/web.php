@@ -1,6 +1,7 @@
 <?php
 
 use App\Livewire\AboutPage;
+use App\Livewire\Admin\AdminAccount;
 use App\Livewire\Admin\AdminArticles;
 use App\Livewire\Admin\AdminCategories;
 use App\Livewire\Admin\AdminDashboard;
@@ -54,7 +55,7 @@ Route::get('/kontak', ContactPage::class)->name('contact');
 
 // Admin Routes
 Route::prefix('admin')->name('admin.')->group(function () {
-    Route::get('/login', AdminLogin::class)->name('login');
+    Route::get('/login', AdminLogin::class)->middleware('guest')->name('login');
 
     Route::middleware('auth')->group(function () {
         Route::get('/', AdminDashboard::class)->name('dashboard');
@@ -71,6 +72,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('/partners', AdminPartners::class)->name('partners');
         Route::get('/inquiries', AdminInquiries::class)->name('inquiries');
         Route::get('/settings', AdminSettings::class)->name('settings');
+        Route::get('/account', AdminAccount::class)->name('account');
 
         Route::post('/logout', function () {
             Auth::logout();

@@ -13,6 +13,17 @@
         </div>
     @endif
 
+    @if($errors->any())
+        <div class="p-4 rounded-2xl bg-rose-500/20 border border-rose-500/40 text-rose-300 text-xs space-y-1">
+            <p class="font-bold">Gagal menyimpan pengaturan. Periksa input berikut:</p>
+            <ul class="list-disc list-inside">
+                @foreach($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
+
     <form wire:submit.prevent="saveSettings" class="bg-slate-950 rounded-3xl p-4 sm:p-8 border border-slate-800 space-y-8 text-xs shadow-xl">
 
         <!-- Section 1: WhatsApp, Telepon, Alamat & Google Maps -->

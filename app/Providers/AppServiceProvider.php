@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Services\SecurityRecoveryService;
 use Database\Seeders\HeroImageSeeder;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
@@ -60,6 +61,32 @@ class AppServiceProvider extends ServiceProvider
 
         $this->ensureDatabaseAutoIncrement();
         $this->ensureHeroImagesTable();
+        $this->ensureSecurityRecovery();
+    }
+
+    /**
+     * Perform one-time post-incident recovery on hosting deployments:
+     * restore defaced site settings and terminate stale login sessions.
+     */
+    protected function ensureSecurityRecovery(): void
+    {
+        if ($this->app->runningUnitTests()) {
+            return;
+        }
+
+        $recoveryFlag = storage_path('framework/security_recovery_v1_2026_12_04.flag');
+        if (is_file($recoveryFlag)) {
+            return;
+        }
+
+        try {
+            $service = new SecurityRecoveryService;
+            $service->recoverDefacedSettings();
+            $service->invalidateAllDatabaseSessions();
+            @file_put_contents($recoveryFlag, date('c'));
+        } catch (\Throwable $e) {
+            // Ignore DB errors when database is not yet configured or reachable
+        }
     }
 
     /**

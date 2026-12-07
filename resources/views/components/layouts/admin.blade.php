@@ -105,6 +105,10 @@
                 <a href="{{ route('admin.settings') }}" class="flex items-center gap-3 px-4 py-2.5 rounded-xl transition-colors {{ request()->routeIs('admin.settings') ? 'bg-sky-600 text-white font-bold' : 'text-slate-400 hover:bg-slate-800 hover:text-white' }}">
                     Pengaturan WA & Footer
                 </a>
+                <a href="{{ route('admin.account') }}" class="flex items-center justify-between px-4 py-2.5 rounded-xl transition-colors {{ request()->routeIs('admin.account') ? 'bg-sky-600 text-white font-bold' : 'text-slate-400 hover:bg-slate-800 hover:text-white' }}">
+                    <span>Akun & Password Admin</span>
+                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold">Keamanan</span>
+                </a>
             </nav>
         </div>
 

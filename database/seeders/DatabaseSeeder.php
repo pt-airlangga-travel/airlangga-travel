@@ -22,12 +22,12 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // 1. Admin User
-        User::updateOrCreate(
-            ['email' => 'admin@airlanggatravel.com'],
+        // 1. Admin User (never overwrite existing password or use a predictable hardcoded password)
+        User::firstOrCreate(
+            ['email' => env('ADMIN_INITIAL_EMAIL', 'admin@airlanggatravel.com')],
             [
                 'name' => 'Admin Airlangga',
-                'password' => Hash::make('password123'),
+                'password' => Hash::make((string) (env('ADMIN_INITIAL_PASSWORD') ?: Str::random(24))),
             ]
         );
 
